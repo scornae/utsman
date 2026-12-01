@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1b2a">
 <title>Utsman</title>
+<script>var FO={1:'Anybody:wdth,wght@50..150,100..900&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Noto+Kufi+Arabic:wght@200;300',3:'Prompt:wght@300;600&family=Big+Shoulders+Display:wght@600;800&family=Reem+Kufi:wght@500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',6:'Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Mitr:wght@200;300;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',7:'Anton&family=Chakra+Petch:wght@300;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',10:'Cinzel:wght@600&family=Sarabun:wght@300;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600'};
+(function(){try{var d=document.documentElement,n=+localStorage.getItem('utsman.theme');if(!FO[n])n=1;d.classList.add('fw');var o=0,rel=function(){if(!o){o=1;d.classList.remove('fw')}};setTimeout(rel,1500);var lp=new Promise(function(r){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FO[n]+'&display=swap';l.onload=l.onerror=r;document.head.appendChild(l)});var rp=new Promise(function(r){window.__rd=r});window.__fp={n:n,p:lp};Promise.all([lp,rp]).then(function(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})})}).then(function(){return document.fonts.ready}).then(rel)}catch(e){}})();</script>
 <meta name="description" content="บอกเวลาละหมาดทั่วประเทศไทยทุกตำบล คำนวณในเครื่อง ใช้ได้ทั้งมือถือและคอม ไม่ต้องติดตั้ง">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Utsman">
@@ -24,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
+html.fw body>*{visibility:hidden}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 svg{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -442,8 +445,8 @@ const nowH=()=>((Date.now()+OFF)%864e5)/36e5;
 const sPath=(x,y,R,r,n=16,o=0)=>{let d='';for(let i=0;i<n*2;i++){const a=i*P2/n+o,q=i%2?r:R;d+=(i?'L':'M')+f1(x+q*Math.sin(a))+' '+f1(y-q*Math.cos(a))}return d+'Z'};
 const yd=()=>{const n=nowTH(),k=n.y+'|'+S.loc.lat+S.loc.lng+S.madhab;if(YD&&YD.k===k)return YD.v;const C=coords(),P=params(),v=[];for(let d=1;d<=366;d++){if(new Date(n.y,0,d).getFullYear()!==n.y)break;v.push(calc(n.y,0,d,C,P).map(t=>((t.getTime()+OFF)%864e5)/36e5))}YD={k,v};return v};
 const doy=()=>{const n=nowTH();return Math.floor((Date.UTC(n.y,n.m,n.d)-Date.UTC(n.y,0,1))/864e5)};
-const FO={1:'Anybody:wdth,wght@50..150,100..900&family=IBM+Plex+Sans+Thai:wght@200;300;400;500;600&family=Noto+Kufi+Arabic:wght@200;300',3:'Prompt:wght@300;600&family=Big+Shoulders+Display:wght@600;800&family=Reem+Kufi:wght@500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',6:'Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Mitr:wght@200;300;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',7:'Anton&family=Chakra+Petch:wght@300;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600',10:'Cinzel:wght@600&family=Sarabun:wght@300;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600'};
-const lf=n=>{if(!lf[n]){lf[n]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FO[n]+'&display=swap';document.head.appendChild(l)}};
+const lf=n=>{if(!lf[n]){const fp=window.__fp;lf[n]=(fp&&fp.n===n)?fp.p:new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FO[n]+'&display=swap';l.onload=l.onerror=r;document.head.appendChild(l)})}return lf[n]};
+const fgate=p=>{const d=document.documentElement;d.classList.add('fw');let o=0;const r=()=>{if(!o){o=1;d.classList.remove('fw')}};setTimeout(r,1500);p.then(()=>new Promise(a=>requestAnimationFrame(()=>requestAnimationFrame(a)))).then(()=>document.fonts.ready).then(r).catch(r)};
 const FV={1:['#0e1b2a','#d6e6e0','M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z'],3:['#f2dd2c','#121212','M16 5a11 11 0 1 0 .01 0Z'],6:['#b6b4ff','#15123a','M6 6H26V26H6Z M16 2L30 16L16 30L2 16Z'],7:['#0b0c08','#cdf03c','M16 4L27 10V22L16 28L5 22V10Z'],10:['#a5a093','#2a2824','M16 4L28 16L16 28L4 16Z M7 7H25V25H7Z']};
 const fav=n=>{const[b,c,p]=FV[n],s=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='${b}'/><path d='${p}' fill='none' stroke='${c}' stroke-width='2'/></svg>`;let l=$('#fav');if(!l){l=document.createElement('link');l.id='fav';l.rel='icon';document.head.appendChild(l)}l.href='data:image/svg+xml,'+encodeURIComponent(s)};
 const TNS=[1,3,7,10,6];
@@ -507,9 +510,9 @@ const MP={1:['#wc','#wp'],3:['#wc','#wp'],6:['#dRc','#dLc'],7:['#pdv','#ppl'],10
 const gfx=()=>{if(S.loc&&X[TC].gfx&&!matchMedia('(max-width:700px)').matches)X[TC].gfx()};
 const TH={draw(){X[TC].draw&&X[TC].draw()},openPlace(){X[TC].op()},closePlace(){X[TC].cl()}};
 const tcol=()=>{const c=getComputedStyle(document.body).getPropertyValue('--bg').trim(),m=document.querySelector('meta[name=theme-color]');if(m&&c)m.content=c};
-function setTheme(n,first){if(X[TC]&&X[TC].off)X[TC].off();TC=n;if(n===1)pickDay();document.body.className='t'+n+(n===1&&dayOn?' dy':'');lf(n);fav(n);try{localStorage.setItem('utsman.theme',n)}catch(e){}
+function setTheme(n,first){if(X[TC]&&X[TC].off)X[TC].off();TC=n;if(n===1)pickDay();document.body.className='t'+n+(n===1&&dayOn?' dy':'');const fresh=!lf[n],fpm=lf(n);fav(n);try{localStorage.setItem('utsman.theme',n)}catch(e){}
 $$('#tsw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$(MP[n][0]).appendChild($('#calBox'));$(MP[n][1]).appendChild($('#plBox'));$('#gfx').replaceChildren();
-$('#dn1').setAttribute('aria-pressed',n===1&&!!dayOn);if(X[n].on)X[n].on();tcol();if(!first){scrollTo({top:0,left:0,behavior:'instant'});S.loc?(today(),table()):TH.draw()}}
+$('#dn1').setAttribute('aria-pressed',n===1&&!!dayOn);if(X[n].on)X[n].on();tcol();if(!first){scrollTo({top:0,left:0,behavior:'instant'});S.loc?(today(),table()):TH.draw();if(fresh)fgate(fpm)}}
 $('#dn1').onclick=()=>{dayOn=dayOn?0:1;try{localStorage.setItem('utsman.day2',JSON.stringify({v:dayOn,k:dayAuto().k}))}catch(e){}showDay()};
 $('#dLb').onclick=()=>dr6($('#dL'),!$('#dL').classList.contains('o'));$('#dRb').onclick=()=>dr6($('#dR'),!$('#dR').classList.contains('o'));
 $('#app').addEventListener('click',e=>{if(TC===6&&!e.target.closest('button'))dr6(0,0)});
@@ -521,7 +524,7 @@ addEventListener('resize',()=>{X[TC].rz&&X[TC].rz();gfx()});
 let t0=1;try{const v=+localStorage.getItem('utsman.theme');if(X[v])t0=v}catch(e){}
 
 initPlace();setTheme(t0,true);
-view();setInterval(()=>{if(S.loc)today()},15000);
+view();window.__rd&&window.__rd();setInterval(()=>{if(S.loc)today()},15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.loc)today()});
 })();
 </script>
